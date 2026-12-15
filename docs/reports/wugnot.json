@@ -1,0 +1,633 @@
+{
+  "submission": {
+    "target": "gno.land/r/gnoland/wugnot",
+    "hash": "0b5adda1e37db739a8da8785059cfae7176f6d632b8f4b7ea11935c4cbdfc962",
+    "functions": 9,
+    "crossing": 5,
+    "writers": 5,
+    "movers": 4,
+    "open": 0,
+    "passed": 29,
+    "total": 29
+  },
+  "analysis": {
+    "path": "gno.land/r/gnoland/wugnot",
+    "package": "wugnot",
+    "sourceHash": "0b5adda1e37db739a8da8785059cfae7176f6d632b8f4b7ea11935c4cbdfc962",
+    "state": [
+      {
+        "name": "Token",
+        "type": "*grc20.Token",
+        "pos": "wugnot.gno:16"
+      },
+      {
+        "name": "adm",
+        "type": "*grc20.PrivateLedger",
+        "pos": "wugnot.gno:17"
+      }
+    ],
+    "functions": [
+      {
+        "name": "init",
+        "pos": "wugnot.gno:25",
+        "exported": false,
+        "crossing": true,
+        "results": 0,
+        "auth": "scoped",
+        "writes": [
+          {
+            "what": "Token",
+            "pos": "wugnot.gno:27"
+          },
+          {
+            "what": "adm",
+            "pos": "wugnot.gno:27"
+          }
+        ],
+        "crossCalls": [
+          {
+            "path": "gno.land/r/nt/grc20reg/v0",
+            "func": "Register",
+            "switchesIdentity": true,
+            "pos": "wugnot.gno:28"
+          }
+        ]
+      },
+      {
+        "name": "Deposit",
+        "pos": "wugnot.gno:31",
+        "exported": true,
+        "crossing": true,
+        "results": 0,
+        "auth": "scoped",
+        "userOnly": true,
+        "writes": [
+          {
+            "what": "adm",
+            "pos": "wugnot.gno:42"
+          }
+        ],
+        "money": [
+          {
+            "what": "moves tokens",
+            "pos": "wugnot.gno:42"
+          },
+          {
+            "what": "receives coins",
+            "pos": "wugnot.gno:37"
+          }
+        ]
+      },
+      {
+        "name": "Withdraw",
+        "pos": "wugnot.gno:45",
+        "exported": true,
+        "crossing": true,
+        "params": [
+          {
+            "name": "amount",
+            "type": "int64"
+          }
+        ],
+        "results": 0,
+        "auth": "scoped",
+        "userOnly": true,
+        "writes": [
+          {
+            "what": "adm",
+            "pos": "wugnot.gno:58"
+          }
+        ],
+        "money": [
+          {
+            "what": "moves tokens",
+            "pos": "wugnot.gno:58"
+          },
+          {
+            "what": "sends coins",
+            "pos": "wugnot.gno:57"
+          }
+        ]
+      },
+      {
+        "name": "Render",
+        "pos": "wugnot.gno:61",
+        "exported": true,
+        "crossing": false,
+        "params": [
+          {
+            "name": "path",
+            "type": "string"
+          }
+        ],
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "TotalSupply",
+        "pos": "wugnot.gno:77",
+        "exported": true,
+        "crossing": false,
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "BalanceOf",
+        "pos": "wugnot.gno:81",
+        "exported": true,
+        "crossing": false,
+        "params": [
+          {
+            "name": "owner",
+            "type": "address"
+          }
+        ],
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "Allowance",
+        "pos": "wugnot.gno:85",
+        "exported": true,
+        "crossing": false,
+        "params": [
+          {
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "name": "spender",
+            "type": "address"
+          }
+        ],
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "Transfer",
+        "pos": "wugnot.gno:89",
+        "exported": true,
+        "crossing": true,
+        "params": [
+          {
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "name": "amount",
+            "type": "int64"
+          }
+        ],
+        "results": 0,
+        "auth": "scoped",
+        "writes": [
+          {
+            "what": "adm",
+            "pos": "wugnot.gno:91"
+          }
+        ],
+        "money": [
+          {
+            "what": "moves tokens",
+            "pos": "wugnot.gno:91"
+          }
+        ]
+      },
+      {
+        "name": "Approve",
+        "pos": "wugnot.gno:94",
+        "exported": true,
+        "crossing": true,
+        "params": [
+          {
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "name": "amount",
+            "type": "int64"
+          }
+        ],
+        "results": 0,
+        "auth": "scoped",
+        "writes": [
+          {
+            "what": "adm",
+            "pos": "wugnot.gno:96"
+          }
+        ]
+      },
+      {
+        "name": "TransferFrom",
+        "pos": "wugnot.gno:99",
+        "exported": true,
+        "crossing": true,
+        "params": [
+          {
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "name": "amount",
+            "type": "int64"
+          }
+        ],
+        "results": 0,
+        "auth": "scoped",
+        "writes": [
+          {
+            "what": "adm",
+            "pos": "wugnot.gno:101"
+          }
+        ],
+        "money": [
+          {
+            "what": "moves tokens",
+            "pos": "wugnot.gno:101"
+          }
+        ]
+      },
+      {
+        "name": "require",
+        "pos": "wugnot.gno:104",
+        "exported": false,
+        "crossing": false,
+        "params": [
+          {
+            "name": "condition",
+            "type": "bool"
+          },
+          {
+            "name": "msg",
+            "type": "string"
+          }
+        ],
+        "results": 0,
+        "auth": "none"
+      },
+      {
+        "name": "checkErr",
+        "pos": "wugnot.gno:110",
+        "exported": false,
+        "crossing": false,
+        "params": [
+          {
+            "name": "err",
+            "type": "error"
+          }
+        ],
+        "results": 0,
+        "auth": "none"
+      }
+    ],
+    "notes": null
+  },
+  "results": [
+    {
+      "test": "TestCrossLens_Deposit_Normal",
+      "func": "Deposit",
+      "kind": "normal",
+      "verdict": "skip",
+      "message": "needs real arguments or setup: invalid non-origin call"
+    },
+    {
+      "test": "TestCrossLens_Deposit_Unauthorized",
+      "func": "Deposit",
+      "kind": "unauthorized",
+      "verdict": "skip",
+      "message": "acts for its caller; check that it only touches the caller's own data"
+    },
+    {
+      "test": "TestCrossLens_Deposit_Edge_no_payment",
+      "func": "Deposit",
+      "kind": "edge",
+      "label": "no payment",
+      "verdict": "skip",
+      "message": "plain arguments are refused the same way: invalid non-origin call"
+    },
+    {
+      "test": "TestCrossLens_Withdraw_Normal",
+      "func": "Withdraw",
+      "kind": "normal",
+      "verdict": "skip",
+      "message": "needs real arguments or setup: invalid non-origin call"
+    },
+    {
+      "test": "TestCrossLens_Withdraw_Unauthorized",
+      "func": "Withdraw",
+      "kind": "unauthorized",
+      "verdict": "skip",
+      "message": "acts for its caller; check that it only touches the caller's own data"
+    },
+    {
+      "test": "TestCrossLens_Withdraw_Edge_amount_zero",
+      "func": "Withdraw",
+      "kind": "edge",
+      "label": "amount zero",
+      "verdict": "skip",
+      "message": "plain arguments are refused the same way: invalid non-origin call"
+    },
+    {
+      "test": "TestCrossLens_Withdraw_Edge_amount_negative",
+      "func": "Withdraw",
+      "kind": "edge",
+      "label": "amount negative",
+      "verdict": "skip",
+      "message": "plain arguments are refused the same way: invalid non-origin call"
+    },
+    {
+      "test": "TestCrossLens_Withdraw_Edge_amount_maximum",
+      "func": "Withdraw",
+      "kind": "edge",
+      "label": "amount maximum",
+      "verdict": "skip",
+      "message": "plain arguments are refused the same way: invalid non-origin call"
+    },
+    {
+      "test": "TestCrossLens_Render_Normal",
+      "func": "Render",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Render_Edge_path_empty",
+      "func": "Render",
+      "kind": "edge",
+      "label": "path empty",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Render_Edge_path_very_long",
+      "func": "Render",
+      "kind": "edge",
+      "label": "path very long",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Render_Edge_markup_in_path",
+      "func": "Render",
+      "kind": "edge",
+      "label": "markup in path",
+      "verdict": "pass",
+      "message": "not echoed"
+    },
+    {
+      "test": "TestCrossLens_TotalSupply_Normal",
+      "func": "TotalSupply",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_BalanceOf_Normal",
+      "func": "BalanceOf",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_BalanceOf_Edge_owner_empty",
+      "func": "BalanceOf",
+      "kind": "edge",
+      "label": "owner empty",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_BalanceOf_Edge_owner_invalid",
+      "func": "BalanceOf",
+      "kind": "edge",
+      "label": "owner invalid",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Allowance_Normal",
+      "func": "Allowance",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Allowance_Edge_owner_empty",
+      "func": "Allowance",
+      "kind": "edge",
+      "label": "owner empty",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Allowance_Edge_owner_invalid",
+      "func": "Allowance",
+      "kind": "edge",
+      "label": "owner invalid",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Allowance_Edge_spender_empty",
+      "func": "Allowance",
+      "kind": "edge",
+      "label": "spender empty",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Allowance_Edge_spender_invalid",
+      "func": "Allowance",
+      "kind": "edge",
+      "label": "spender invalid",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Transfer_Normal",
+      "func": "Transfer",
+      "kind": "normal",
+      "verdict": "skip",
+      "message": "needs real arguments or setup: insufficient balance"
+    },
+    {
+      "test": "TestCrossLens_Transfer_Unauthorized",
+      "func": "Transfer",
+      "kind": "unauthorized",
+      "verdict": "skip",
+      "message": "acts for its caller; check that it only touches the caller's own data"
+    },
+    {
+      "test": "TestCrossLens_Transfer_Edge_to_empty",
+      "func": "Transfer",
+      "kind": "edge",
+      "label": "to empty",
+      "verdict": "pass",
+      "message": "refused: invalid address"
+    },
+    {
+      "test": "TestCrossLens_Transfer_Edge_to_invalid",
+      "func": "Transfer",
+      "kind": "edge",
+      "label": "to invalid",
+      "verdict": "pass",
+      "message": "refused: invalid address"
+    },
+    {
+      "test": "TestCrossLens_Transfer_Edge_amount_zero",
+      "func": "Transfer",
+      "kind": "edge",
+      "label": "amount zero",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Transfer_Edge_amount_negative",
+      "func": "Transfer",
+      "kind": "edge",
+      "label": "amount negative",
+      "verdict": "pass",
+      "message": "refused: invalid amount"
+    },
+    {
+      "test": "TestCrossLens_Transfer_Edge_amount_maximum",
+      "func": "Transfer",
+      "kind": "edge",
+      "label": "amount maximum",
+      "verdict": "skip",
+      "message": "plain arguments are refused the same way: insufficient balance"
+    },
+    {
+      "test": "TestCrossLens_Approve_Normal",
+      "func": "Approve",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Approve_Unauthorized",
+      "func": "Approve",
+      "kind": "unauthorized",
+      "verdict": "skip",
+      "message": "acts for its caller; check that it only touches the caller's own data"
+    },
+    {
+      "test": "TestCrossLens_Approve_Edge_spender_empty",
+      "func": "Approve",
+      "kind": "edge",
+      "label": "spender empty",
+      "verdict": "pass",
+      "message": "refused: invalid address"
+    },
+    {
+      "test": "TestCrossLens_Approve_Edge_spender_invalid",
+      "func": "Approve",
+      "kind": "edge",
+      "label": "spender invalid",
+      "verdict": "pass",
+      "message": "refused: invalid address"
+    },
+    {
+      "test": "TestCrossLens_Approve_Edge_amount_zero",
+      "func": "Approve",
+      "kind": "edge",
+      "label": "amount zero",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Approve_Edge_amount_negative",
+      "func": "Approve",
+      "kind": "edge",
+      "label": "amount negative",
+      "verdict": "pass",
+      "message": "refused: invalid amount"
+    },
+    {
+      "test": "TestCrossLens_Approve_Edge_amount_maximum",
+      "func": "Approve",
+      "kind": "edge",
+      "label": "amount maximum",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Normal",
+      "func": "TransferFrom",
+      "kind": "normal",
+      "verdict": "skip",
+      "message": "needs real arguments or setup: insufficient balance"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Unauthorized",
+      "func": "TransferFrom",
+      "kind": "unauthorized",
+      "verdict": "skip",
+      "message": "acts for its caller; check that it only touches the caller's own data"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Edge_from_empty",
+      "func": "TransferFrom",
+      "kind": "edge",
+      "label": "from empty",
+      "verdict": "pass",
+      "message": "refused: invalid address"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Edge_from_invalid",
+      "func": "TransferFrom",
+      "kind": "edge",
+      "label": "from invalid",
+      "verdict": "pass",
+      "message": "refused: invalid address"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Edge_to_empty",
+      "func": "TransferFrom",
+      "kind": "edge",
+      "label": "to empty",
+      "verdict": "pass",
+      "message": "refused: invalid address"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Edge_to_invalid",
+      "func": "TransferFrom",
+      "kind": "edge",
+      "label": "to invalid",
+      "verdict": "pass",
+      "message": "refused: invalid address"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Edge_amount_zero",
+      "func": "TransferFrom",
+      "kind": "edge",
+      "label": "amount zero",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Edge_amount_negative",
+      "func": "TransferFrom",
+      "kind": "edge",
+      "label": "amount negative",
+      "verdict": "pass",
+      "message": "refused: invalid amount"
+    },
+    {
+      "test": "TestCrossLens_TransferFrom_Edge_amount_maximum",
+      "func": "TransferFrom",
+      "kind": "edge",
+      "label": "amount maximum",
+      "verdict": "skip",
+      "message": "plain arguments are refused the same way: insufficient balance"
+    }
+  ],
+  "ownTests": {
+    "passed": 0,
+    "failed": 0
+  }
+}

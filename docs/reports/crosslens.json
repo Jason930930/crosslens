@@ -1,0 +1,657 @@
+{
+  "submission": {
+    "target": "gno.land/r/g1nxxyanr8g2t2e0lkxxrnkj6e9dczdu0kanes2k/crosslens",
+    "hash": "29b04816303d79c4b6c526628daf859f30f47cf23e4cbf49507e05a35fd91219",
+    "functions": 5,
+    "crossing": 2,
+    "writers": 2,
+    "movers": 0,
+    "open": 0,
+    "passed": 36,
+    "total": 36
+  },
+  "analysis": {
+    "path": "gno.land/r/g1nxxyanr8g2t2e0lkxxrnkj6e9dczdu0kanes2k/crosslens",
+    "package": "crosslens",
+    "sourceHash": "29b04816303d79c4b6c526628daf859f30f47cf23e4cbf49507e05a35fd91219",
+    "state": [
+      {
+        "name": "lastID",
+        "type": "seqid.ID",
+        "pos": "crosslens.gno:42"
+      },
+      {
+        "name": "byID",
+        "type": "avl.NewTree()",
+        "pos": "crosslens.gno:43"
+      },
+      {
+        "name": "byKey",
+        "type": "avl.NewTree()",
+        "pos": "crosslens.gno:44"
+      },
+      {
+        "name": "self",
+        "type": "string",
+        "pos": "render.gno:11"
+      }
+    ],
+    "functions": [
+      {
+        "name": "SubmitReport",
+        "pos": "crosslens.gno:49",
+        "exported": true,
+        "crossing": true,
+        "params": [
+          {
+            "name": "target",
+            "type": "string"
+          },
+          {
+            "name": "sourceHash",
+            "type": "string"
+          },
+          {
+            "name": "functions",
+            "type": "int"
+          },
+          {
+            "name": "crossing",
+            "type": "int"
+          },
+          {
+            "name": "writers",
+            "type": "int"
+          },
+          {
+            "name": "movers",
+            "type": "int"
+          },
+          {
+            "name": "open",
+            "type": "int"
+          },
+          {
+            "name": "passed",
+            "type": "int"
+          },
+          {
+            "name": "total",
+            "type": "int"
+          }
+        ],
+        "results": 0,
+        "auth": "scoped",
+        "writes": [
+          {
+            "what": "byID",
+            "pos": "crosslens.gno:80"
+          },
+          {
+            "what": "byKey",
+            "pos": "crosslens.gno:81"
+          },
+          {
+            "what": "lastID",
+            "pos": "crosslens.gno:67"
+          }
+        ]
+      },
+      {
+        "name": "RemoveReport",
+        "pos": "crosslens.gno:86",
+        "exported": true,
+        "crossing": true,
+        "params": [
+          {
+            "name": "target",
+            "type": "string"
+          }
+        ],
+        "results": 0,
+        "auth": "scoped",
+        "writes": [
+          {
+            "what": "byID",
+            "pos": "crosslens.gno:88",
+            "via": "remove"
+          },
+          {
+            "what": "byKey",
+            "pos": "crosslens.gno:88",
+            "via": "remove"
+          }
+        ]
+      },
+      {
+        "name": "GetReport",
+        "pos": "crosslens.gno:95",
+        "exported": true,
+        "crossing": false,
+        "params": [
+          {
+            "name": "target",
+            "type": "string"
+          },
+          {
+            "name": "submitter",
+            "type": "address"
+          }
+        ],
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "Size",
+        "pos": "crosslens.gno:105",
+        "exported": true,
+        "crossing": false,
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "remove",
+        "pos": "crosslens.gno:107",
+        "exported": false,
+        "crossing": false,
+        "params": [
+          {
+            "name": "target",
+            "type": "string"
+          },
+          {
+            "name": "submitter",
+            "type": "address"
+          }
+        ],
+        "results": 1,
+        "auth": "none",
+        "writes": [
+          {
+            "what": "byID",
+            "pos": "crosslens.gno:110"
+          },
+          {
+            "what": "byKey",
+            "pos": "crosslens.gno:108"
+          }
+        ]
+      },
+      {
+        "name": "key",
+        "pos": "crosslens.gno:115",
+        "exported": false,
+        "crossing": false,
+        "params": [
+          {
+            "name": "target",
+            "type": "string"
+          },
+          {
+            "name": "submitter",
+            "type": "address"
+          }
+        ],
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "byAuthor",
+        "recv": "report",
+        "pos": "crosslens.gno:121",
+        "exported": false,
+        "crossing": false,
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "checkTarget",
+        "pos": "crosslens.gno:127",
+        "exported": false,
+        "crossing": false,
+        "params": [
+          {
+            "name": "s",
+            "type": "string"
+          }
+        ],
+        "results": 0,
+        "auth": "none"
+      },
+      {
+        "name": "checkHash",
+        "pos": "crosslens.gno:150",
+        "exported": false,
+        "crossing": false,
+        "params": [
+          {
+            "name": "s",
+            "type": "string"
+          }
+        ],
+        "results": 0,
+        "auth": "none"
+      },
+      {
+        "name": "init",
+        "pos": "render.gno:13",
+        "exported": false,
+        "crossing": true,
+        "results": 0,
+        "auth": "none",
+        "writes": [
+          {
+            "what": "self",
+            "pos": "render.gno:14"
+          }
+        ]
+      },
+      {
+        "name": "Render",
+        "pos": "render.gno:19",
+        "exported": true,
+        "crossing": false,
+        "params": [
+          {
+            "name": "path",
+            "type": "string"
+          }
+        ],
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "renderHome",
+        "pos": "render.gno:33",
+        "exported": false,
+        "crossing": false,
+        "params": [
+          {
+            "name": "page",
+            "type": "int"
+          }
+        ],
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "renderTarget",
+        "pos": "render.gno:54",
+        "exported": false,
+        "crossing": false,
+        "params": [
+          {
+            "name": "target",
+            "type": "string"
+          }
+        ],
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "render",
+        "recv": "report",
+        "pos": "render.gno:68",
+        "exported": false,
+        "crossing": false,
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "openText",
+        "recv": "report",
+        "pos": "render.gno:74",
+        "exported": false,
+        "crossing": false,
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "testText",
+        "recv": "report",
+        "pos": "render.gno:81",
+        "exported": false,
+        "crossing": false,
+        "results": 1,
+        "auth": "none"
+      },
+      {
+        "name": "signer",
+        "recv": "report",
+        "pos": "render.gno:92",
+        "exported": false,
+        "crossing": false,
+        "results": 1,
+        "auth": "none"
+      }
+    ],
+    "notes": null
+  },
+  "results": [
+    {
+      "test": "TestCrossLens_SubmitReport_Normal",
+      "func": "SubmitReport",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Unauthorized",
+      "func": "SubmitReport",
+      "kind": "unauthorized",
+      "verdict": "skip",
+      "message": "acts for its caller; check that it only touches the caller's own data"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_target_empty",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "target empty",
+      "verdict": "pass",
+      "message": "refused: target must start with gno.land/r/ or gno.land/p/"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_target_very_long",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "target very long",
+      "verdict": "pass",
+      "message": "refused: target too long"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_sourceHash_empty",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "sourceHash empty",
+      "verdict": "pass",
+      "message": "refused: source hash must be 64 hex characters"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_sourceHash_very_long",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "sourceHash very long",
+      "verdict": "pass",
+      "message": "refused: source hash must be 64 hex characters"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_functions_zero",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "functions zero",
+      "verdict": "pass",
+      "message": "refused: a function count exceeds the number of functions"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_functions_negative",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "functions negative",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_functions_maximum",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "functions maximum",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_crossing_zero",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "crossing zero",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_crossing_negative",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "crossing negative",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_crossing_maximum",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "crossing maximum",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_writers_zero",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "writers zero",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_writers_negative",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "writers negative",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_writers_maximum",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "writers maximum",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_movers_zero",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "movers zero",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_movers_negative",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "movers negative",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_movers_maximum",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "movers maximum",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_open_zero",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "open zero",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_open_negative",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "open negative",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_open_maximum",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "open maximum",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_passed_zero",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "passed zero",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_passed_negative",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "passed negative",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_passed_maximum",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "passed maximum",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_total_zero",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "total zero",
+      "verdict": "pass",
+      "message": "refused: passed exceeds total"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_total_negative",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "total negative",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_SubmitReport_Edge_total_maximum",
+      "func": "SubmitReport",
+      "kind": "edge",
+      "label": "total maximum",
+      "verdict": "pass",
+      "message": "refused: count out of range"
+    },
+    {
+      "test": "TestCrossLens_RemoveReport_Normal",
+      "func": "RemoveReport",
+      "kind": "normal",
+      "verdict": "skip",
+      "message": "needs real arguments or setup: no report by this address"
+    },
+    {
+      "test": "TestCrossLens_RemoveReport_Unauthorized",
+      "func": "RemoveReport",
+      "kind": "unauthorized",
+      "verdict": "skip",
+      "message": "acts for its caller; check that it only touches the caller's own data"
+    },
+    {
+      "test": "TestCrossLens_RemoveReport_Edge_target_empty",
+      "func": "RemoveReport",
+      "kind": "edge",
+      "label": "target empty",
+      "verdict": "skip",
+      "message": "plain arguments are refused the same way: no report by this address"
+    },
+    {
+      "test": "TestCrossLens_RemoveReport_Edge_target_very_long",
+      "func": "RemoveReport",
+      "kind": "edge",
+      "label": "target very long",
+      "verdict": "skip",
+      "message": "plain arguments are refused the same way: no report by this address"
+    },
+    {
+      "test": "TestCrossLens_GetReport_Normal",
+      "func": "GetReport",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_GetReport_Edge_target_empty",
+      "func": "GetReport",
+      "kind": "edge",
+      "label": "target empty",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_GetReport_Edge_target_very_long",
+      "func": "GetReport",
+      "kind": "edge",
+      "label": "target very long",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_GetReport_Edge_submitter_empty",
+      "func": "GetReport",
+      "kind": "edge",
+      "label": "submitter empty",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_GetReport_Edge_submitter_invalid",
+      "func": "GetReport",
+      "kind": "edge",
+      "label": "submitter invalid",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Size_Normal",
+      "func": "Size",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Render_Normal",
+      "func": "Render",
+      "kind": "normal",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Render_Edge_path_empty",
+      "func": "Render",
+      "kind": "edge",
+      "label": "path empty",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Render_Edge_path_very_long",
+      "func": "Render",
+      "kind": "edge",
+      "label": "path very long",
+      "verdict": "pass",
+      "message": "accepted"
+    },
+    {
+      "test": "TestCrossLens_Render_Edge_markup_in_path",
+      "func": "Render",
+      "kind": "edge",
+      "label": "markup in path",
+      "verdict": "pass",
+      "message": "not echoed"
+    }
+  ],
+  "ownTests": {
+    "passed": 5,
+    "failed": 0
+  }
+}
